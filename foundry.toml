@@ -16,3 +16,4 @@ runs = 2000
 
 [rpc_endpoints]
 robinhood = "https://rpc.mainnet.chain.robinhood.com"
+base = "https://mainnet.base.org"
