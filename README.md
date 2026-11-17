@@ -93,7 +93,7 @@ Robinhood Chain stays the default and works exactly as before.
 | After the deadline plus 3 days, unclaimed, with the wallet you funded from | **Take back** with exactly what you locked: `refund(id)`. |
 | `curl -s https://free.rpc.fastnear.com -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"query","params":{"request_type":"call_function","finality":"final","account_id":"escrow.heyresearch.near","method_name":"get_config","args_base64":"e30="}}'` | The escrow's fixed config as bytes of JSON: attester `0x2b30…5760`, USDC, chain id 397, guardian `heyresearch.near`, intents `intents.near`. |
 | Look at any NEAR bounty | Time left to ship (then to claim), updated each minute; Ship by, Claim until (deadline plus 3 days) and Refunds from; the ships HEY has counted so far in the bounty's window, each linked to its evidence; **Post on X** with a ready post under 280 characters, and **Copy link**. |
-| `cd test/page && npm ci && npx playwright-core install chromium && node run.mjs` | 225 checks pass against mocked chains, a mocked HEY, a mocked FastNear and test wallets, with every other host refused: the Robinhood Chain flow up to its first wallet prompt; the whole NEAR flow (not signing, then the target hint, the confirmation and the exact deadline it sends, open, fund, claim and refund, the countdown, the timeline and the X post); the figures of both chains, the one list with its filter and date order, the diagram, the activity feed (a retry, and its fallback), the project view, verify-a-receipt (HEY's signature, a wrong signer, a signature moved to the other domain, a NEAR one cross-checked with `recover_signer`), the theme toggle, 4.5:1 text contrast in both themes and the HEY mark; plus screenshots at 1280 and 400 px, light and dark, in `test/page/shots/`. |
+| `cd test/page && npm ci && npx playwright-core install chromium && npm test` | 242 checks pass against mocked chains, a mocked HEY, a mocked FastNear and test wallets, with every other host refused: the Robinhood Chain flow up to its first wallet prompt; the whole NEAR flow (not signing, then the target hint, the confirmation and the exact deadline it sends, open, fund, claim and refund, the countdown, the timeline and the X post); the figures of both chains, the one list with its filter and date order, the diagram, the activity feed (a retry, and its fallback), the project view, verify-a-receipt (HEY's signature, a wrong signer, a signature moved to the other domain, a NEAR one cross-checked with `recover_signer`), the theme toggle, 4.5:1 text contrast in both themes, the HEY mark and the ERC-8021 builder-code suffix (Base only, byte for byte as `ox/erc8021` builds it; none on Robinhood Chain); plus screenshots at 1280 and 400 px, light and dark, in `test/page/shots/`. |
 
 **Where the money goes.** HEY's signature names the builder by an EVM address. The builder is paid at the NEAR
 eth-implicit account of that address, `0x` and its 40 hex characters in lower case, which the same Ethereum wallet
@@ -121,7 +121,7 @@ MyNearWallet) is bundled into `app/vendor/near.js` from a pinned lockfile and lo
 | **HEY signs a count, not a verdict** | The signature says how many ships HEY counted for the project in the bounty's window. It does not say the project is good, safe or worth funding. |
 | **One ship of each kind a day** | For a bounty, HEY counts at most one release, one contract deployment or upgrade, one code week and one other entry per day, and only ships it first recorded inside the window. |
 | **Paid only to a wallet HEY ties to the project** | Either the deployer of the project's token, once HEY reads that token as the project's own, or a wallet that signed the project's claim on HEY for that token. HEY never signs for any other address. |
-| **Source verified** | [Sourcify exact match](https://repo.sourcify.dev/4663/0x3Da17a89F1d29aB96419269514C798a8dd6125f2): the code in `src/` is the code that holds the $WIF. 38 contract tests, with fuzz tests at 2,000 runs, including the whole flow against the real $WIF on a fork (run when `FORK_RPC` is set). |
+| **Source verified** | [Sourcify exact match](https://repo.sourcify.dev/4663/0x3Da17a89F1d29aB96419269514C798a8dd6125f2): the code in `src/` is the code that holds the $WIF. 43 contract tests, with fuzz tests at 2,000 runs, including the whole flow against the real $WIF on a fork (run when `FORK_RPC` is set). |
 
 ## For builders
 
@@ -252,10 +252,10 @@ Robinhood Chain's and NEAR's public RPC, and FastNear's public transactions API 
 
 ```bash
 forge install
-forge test                                                              # 37 tests; the fork test skips without FORK_RPC
+forge test                                                              # the fork test skips without FORK_RPC
 FORK_RPC=https://rpc.mainnet.chain.robinhood.com forge test --mc Fork   # the full flow with the real $WIF
 python3 -m http.server -d app                                           # the app: static, no build step
-(cd test/page && npm ci && npx playwright-core install chromium && node run.mjs)  # page checks, both chains, mocked
+(cd test/page && npm ci && npx playwright-core install chromium && npm test)  # page checks, both chains, mocked
 sh vendor-build/build.sh                                                # rebuild app/vendor and check SHA256SUMS
 (cd test/page && node og.mjs)                                           # redraw app/og.png, the social image
 node --no-warnings scripts/stats.mjs                                    # redraw this README's pictures and table
@@ -263,6 +263,33 @@ node --no-warnings scripts/stats.mjs                                    # redraw
 
 Deployed by a person from their own wallet, never from CI:
 `ATTESTER=0x… GUARDIAN=0x… forge script script/Deploy.s.sol --rpc-url robinhood --broadcast`.
+
+**On Base (8453).** The same contract and script; on Base nothing has a default, so the token, HEY's attester and
+the guardian are each named, and the script refuses to run without them (`test/Deploy.t.sol`). Run it once without
+`--broadcast` to see what it would deploy, then from your own hardware wallet (or `--account <keystore>`):
+
+```bash
+ATTESTER=0x2b309b352Ff49d04912Ca34984B27a5481325760 \
+TOKEN=0x<the ERC-20 on Base the bounties pay in> \
+GUARDIAN=0x<a cold key you hold on Base> \
+forge script script/Deploy.s.sol --rpc-url base --broadcast --ledger --sender 0x<your Ledger address> \
+  --verify --verifier sourcify
+```
+
+`--verify --verifier sourcify` publishes the source on Sourcify (`https://repo.sourcify.dev/8453/<escrow>`); Blockscout
+can import it from there. To verify on Blockscout directly instead, use
+`--verify --verifier blockscout --verifier-url https://base.blockscout.com/api/`, or afterwards:
+
+```bash
+forge verify-contract <escrow> src/ShipEscrow.sol:ShipEscrow --chain 8453 --verifier sourcify \
+  --constructor-args $(cast abi-encode "constructor(address,address,address)" $ATTESTER $TOKEN $GUARDIAN)
+```
+
+The guardian may be the same key as on Robinhood Chain only if it is a plain key you hold (a Safe exists only on the
+chain it was deployed on). The EIP-712 domain carries the chain id and the escrow's address, so a signature for the
+Robinhood Chain escrow never pays on Base, nor the reverse (`test/BaseVector.t.sol`). The app reads and sends on Robinhood Chain
+today; once it sends on Base, every transaction there ends with HEY's Base builder code, `bc_h55p2n9l`, as an ERC-8021
+suffix ([`app/attribution.js`](app/attribution.js)). On Robinhood Chain the calldata is the call alone.
 
 The stats card and the bounties table are redrawn once a day by [`.github/workflows/stats.yml`](.github/workflows/stats.yml)
 from the escrow's own events on Robinhood Chain. A read that fails, or that disagrees with the contract's own

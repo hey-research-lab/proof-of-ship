@@ -3,6 +3,7 @@ import {
 } from './vendor/viem.js?v=9';
 import { CONFIG } from './config.js?v=8';
 import { badge, chainReady, emitStats, placeCard, removeCards, span } from './lib.js?v=1';
+import { dataSuffixFor } from './attribution.js?v=1';
 
 // A page that signs approve, fund and claim never runs inside another site's frame: it says so, links to itself and
 // wires no action. GitHub Pages cannot send frame-ancestors, so the page checks for itself.
@@ -285,7 +286,9 @@ async function needWallet() { if (!account) await connect(); if (!account) throw
 async function send(req, label) {
   if ((await showNetwork()) !== chain.id) await ensureChain(true);
   toast(`${label}: confirm in your wallet…`, true);
-  const hash = await wallet.writeContract({ account, chain, ...req });
+  // On Base the call carries HEY's builder code (ERC-8021); on Robinhood Chain nothing is added.
+  const dataSuffix = dataSuffixFor(chain.id);
+  const hash = await wallet.writeContract({ account, chain, ...req, ...(dataSuffix ? { dataSuffix } : {}) });
   toast(linkToast(`${label}: waiting for `, tx(hash), 'the transaction', '…'), true);
   const r = await pub.waitForTransactionReceipt({ hash });
   if (r.status !== 'success') throw new Error(`${label} reverted.`);

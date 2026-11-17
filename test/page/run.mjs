@@ -433,6 +433,7 @@ async function pick(page, input, q) {
   let approve = null;
   try { approve = decodeFunctionData({ abi: ERC20, data: sent.data }); } catch { /* checked below */ }
   check(sent?.to?.toLowerCase() === WIF.toLowerCase() && approve?.functionName === 'approve' && approve.args[0].toLowerCase() === RH_ESCROW.toLowerCase() && approve.args[1] === 5000n * 10n ** 18n, 'the first prompt is approve(escrow, 5,000 WIF), as before');
+  check(typeof sent?.data === 'string' && sent.data.length === 2 + 8 + 2 * 64 && !/80218021802180218021802180218021$/i.test(sent.data), 'on Robinhood Chain the calldata is the call alone: no ERC-8021 builder-code suffix');
   check(await until(async () => /rejected/i.test(await text(page, '#toast'))), 'the refusal is said in a toast');
   await page.screenshot({ path: path.join(SHOTS, 'robinhood-desktop-light.png'), fullPage: false });
   check(errors.length === 0, `no page errors (${errors.join(' | ')})`);
