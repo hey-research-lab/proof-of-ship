@@ -102,7 +102,7 @@ payout, the USDC sits in `intents.near` under that same `0x…` account, for the
 
 | | NEAR mainnet |
 | :-- | :-- |
-| **Escrow** | [`escrow.heyresearch.near`](https://nearblocks.io/address/escrow.heyresearch.near) · [source](https://github.com/hey-research-lab/proof-of-ship-near). It still holds one full-access key until the operator deletes it; the page reads the account's keys live and says how many |
+| **Escrow** | [`escrow.heyresearch.near`](https://nearblocks.io/address/escrow.heyresearch.near) · [source](https://github.com/hey-research-lab/proof-of-ship-near). It has held no access keys since the operator deleted its full-access key on 10 November 2026 ([the transaction](https://nearblocks.io/txns/7vLPeq3DpnZT3tstqtuo4GoD5W48R25QwPKgX8sdaCsT)), so nobody can redeploy its code; the page reads the account's keys live and says how many |
 | **Token** | USDC on NEAR, [`17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1`](https://nearblocks.io/address/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1) (6 decimals) |
 | **Attester** (HEY Research Lab) | `0x2b309b352Ff49d04912Ca34984B27a5481325760`, the same key as on Robinhood Chain, under a NEAR-only domain |
 | **Guardian** (can only retire) | [`heyresearch.near`](https://nearblocks.io/address/heyresearch.near) |
