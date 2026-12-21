@@ -1,6 +1,6 @@
 import { formatUnits, parseUnits, getAddress, isAddress, keccak256, recoverTypedDataAddress, stringToBytes } from './vendor/viem.js?v=9';
 import { NEAR } from './near-config.js?v=1';
-import { badge, chainReady, emitStats, placeCard, removeCards } from './lib.js?v=1';
+import { PROGRAM_RETIRED, PROGRAM_RETIRED_TEXT, badge, chainReady, emitStats, placeCard, removeCards } from './lib.js?v=2';
 
 /*
  * Proof of Ship on NEAR: the chain switch, and the whole NEAR flow (open, fund, list, claim, refund) against
@@ -469,7 +469,7 @@ const txDone = (text, hash) => (hash ? linkToast(`${text} `, txUrl(hash), 'View 
 let busy = false;
 function setBusy(on) {
   busy = on;
-  $('#nCreate').inert = on || retired === true;
+  $('#nCreate').inert = on || retired === true || PROGRAM_RETIRED;
   document.querySelectorAll('[data-nact], [data-nfund-box] input, #nFundBtn').forEach((el) => { el.disabled = on; });
   renderPreview();
 }
@@ -489,10 +489,12 @@ async function readConfig() {
 }
 function renderRetired() {
   const on = retired === true;
+  // Since Proof of Ship was retired (PROGRAM_RETIRED), Open is off whatever the escrow answers.
+  const closed = on || PROGRAM_RETIRED;
   $('#nRetired').hidden = !on;
-  $('#nOpenBtn').hidden = on;
-  $('#nRetiredNote').hidden = !on;
-  $('#nCreate').inert = on || busy;
+  $('#nOpenBtn').hidden = closed;
+  $('#nRetiredNote').hidden = !closed;
+  $('#nCreate').inert = closed || busy;
 }
 function renderContract() {
   $('#nContractFacts').innerHTML = [
@@ -559,7 +561,7 @@ function renderPreview() {
     bh.className = over ? 'hint bad' : 'hint';
     bh.textContent = `${over ? 'More than you hold: ' : 'You hold '}${fmt(heldUsdc)} ${T.symbol} on NEAR.`;
   } else { bh.className = 'hint'; bh.textContent = ''; }
-  btn.disabled = over || busy || retired === true || Boolean(pendingFund);
+  btn.disabled = over || busy || retired === true || PROGRAM_RETIRED || Boolean(pendingFund);
   const p = v.slug ? projectCache.get(v.slug) : undefined;
   const name = p?.name ?? (v.slug || 'the project');
   $('#nSentence').textContent = v.slug && acct
@@ -834,6 +836,7 @@ function confirmOpen(s) {
 }
 const CONFIRM_MAX_AGE = 10 * 60; // a summary older than this is refused, never refreshed behind the reader's back
 async function openBounty(previewDays = shownDays) {
+  if (PROGRAM_RETIRED) throw new Error(PROGRAM_RETIRED_TEXT);
   const v = readForm();
   if (v.days !== previewDays) { renderPreview(); throw new Error(`The days field holds ${v.days}, not the ${previewDays} the preview showed. Nothing was sent; check Time to ship and press Open bounty again.`); }
   const bad = (id, hintId, msg) => { const h = $(hintId); h.className = 'hint bad'; h.textContent = msg; $(id).scrollIntoView({ behavior: 'smooth', block: 'center' }); return new Error(msg); };
@@ -883,6 +886,7 @@ async function findMyNewBounty(slug, builder) {
 }
 /** Fund a bounty with USDC: one ft_transfer_call to the token, with `{"action":"fund","id":N}` for the escrow. */
 async function fundBounty(id, amount) {
+  if (PROGRAM_RETIRED) throw new Error(PROGRAM_RETIRED_TEXT);
   if ((await readConfig()).retired) throw new Error('The escrow is retired: no bounty takes more USDC.');
   const b = await view(NEAR.escrow, 'get_bounty', { id });
   if (!b) throw new Error(`There is no bounty #${id}.`);
@@ -964,7 +968,7 @@ function renderStats() {
 const cardState = new Map(); // id -> { project, mine, att, ships }
 async function hydrate(b) {
   const until = Math.min(now() - 120, b.deadline);
-  const ask = b.status === 'open' && b.total > 0n && !retired && until >= b.start && now() <= b.deadline + GRACE;
+  const ask = !PROGRAM_RETIRED && b.status === 'open' && b.total > 0n && !retired && until >= b.start && now() <= b.deadline + GRACE;
   const [project, mine, att] = await Promise.all([
     heyProject(b.slug).catch(() => null),
     account ? view(NEAR.escrow, 'get_contribution', { id: b.id, account_id: account }).then((v) => BigInt(v)).catch(() => 0n) : 0n,
@@ -1079,6 +1083,7 @@ function renderBounty(b, hey) {
   const met = have !== null && have >= need;
   let note = '';
   if (open && isRetired) note = 'The escrow was retired by its guardian: this bounty can no longer be claimed or funded, and its funders can take their USDC back now.';
+  else if (open && PROGRAM_RETIRED) note = `Proof of Ship was retired on 21 December 2026: HEY no longer signs ship counts, so this bounty can no longer be claimed or funded. Its funders can take their USDC back from ${day(graceEnd)}.`;
   else if (open && funded && att && !att.ok && notSigning(att)) note = NOT_SIGNING_TEXT;
   else if (open && funded && att?.status === 403) note = 'HEY doesn’t tie this payout address to the project, so it will never sign this claim. Funders can take their USDC back after the deadline plus 3 days.';
   else if (open && funded && att?.status === 404) note = 'HEY has no published project at this slug, so it will not sign a claim for it now.';
@@ -1088,6 +1093,7 @@ function renderBounty(b, hey) {
     : b.status === 'verified' ? ['wait', 'Verified · payout to retry']
     : b.status === 'paying' ? ['wait', 'Paying']
     : isRetired ? ['off', 'Escrow retired · funders can take back']
+    : PROGRAM_RETIRED ? ['off', now() > graceEnd ? 'Retired · funders can take back' : 'Retired · refunds after the deadline']
     : !funded ? (now() < b.deadline ? ['wait', 'Not funded yet · step 2'] : ['off', 'Closed · nothing locked'])
     : att && notSigning(att) ? ['wait', 'HEY not signing for NEAR yet']
     : att?.status === 403 ? ['off', 'Payout address not tied']
@@ -1108,7 +1114,7 @@ function renderBounty(b, hey) {
   if (open && (isRetired || now() > graceEnd) && mine > 0n) actions.push(`<button data-nact="refund" data-id="${b.id}">Take back ${fmt(mine)} ${T.symbol}</button>`);
   if (b.status === 'verified' && !isRetired) actions.push(`<button class="go" data-nact="release" data-id="${b.id}">Retry payout</button>`);
   if (b.status === 'verified' && b.payout === 'intents' && b.failed_payouts > 0) actions.push(`<button data-nact="release-direct" data-id="${b.id}">Pay to the NEAR account instead</button>`);
-  const postable = b.status === 'paid' || (open && funded && !isRetired && now() < b.deadline);
+  const postable = b.status === 'paid' || (open && funded && !isRetired && !PROGRAM_RETIRED && now() < b.deadline);
   if (postable) actions.push(`<a class="link-btn" data-nx="${b.id}" href="${esc(xIntent(xText(b, name)))}" target="_blank" rel="noopener">Post on X</a>`);
   actions.push(`<button class="link-btn" type="button" data-ncopy="${b.id}">Copy link</button>`);
   if (isHeySlug(b.slug)) actions.push(`<a class="link-btn" href="./?project=${encodeURIComponent(b.slug)}">Project view</a>`);
@@ -1150,6 +1156,7 @@ const formatNear = (yocto) => { try { return num(Number(BigInt(yocto ?? 0)) / Nu
 
 /** Fetch HEY's count for a bounty and check everything the escrow will check, then show it before anything is sent. */
 async function prepareClaim(id) {
+  if (PROGRAM_RETIRED) throw new Error(PROGRAM_RETIRED_TEXT);
   if ((await readConfig()).retired) throw new Error('The escrow is retired: claims are off, refunds are open.');
   const b = await view(NEAR.escrow, 'get_bounty', { id });
   if (!b) throw new Error(`There is no bounty #${id}.`);
@@ -1176,6 +1183,7 @@ async function prepareClaim(id) {
   document.querySelector(`#near-bounty-${id} [data-nact="confirm-claim"]`)?.focus();
 }
 async function submitClaim(id) {
+  if (PROGRAM_RETIRED) throw new Error(PROGRAM_RETIRED_TEXT);
   const ready = claimReady.get(id);
   if (!ready) throw new Error('Check HEY’s count first.');
   if (now() - Number(ready.attestation.issuedAt) > 82_800) { claimReady.delete(id); redraw(id); throw new Error('HEY’s signature is nearly a day old; press Release to builder again for a fresh one.'); }
@@ -1237,6 +1245,7 @@ $('#nAcctDisconnect').addEventListener('click', () => disconnect().catch(fail));
  * or a 503 means it is not signing. Nothing it answers can be used: no signature comes back for an untied address.
  */
 async function probeSigning() {
+  if (PROGRAM_RETIRED) return; // HEY signs nothing since 21 December 2026: its attestation route answers 410.
   const t = now() - 120;
   const res = await heyAttestation('predict-fwa', '0x0000000000000000000000000000000000000001', t - 60, t).catch(() => null);
   if (!res) return;
@@ -1253,6 +1262,7 @@ async function renderKeys() {
 }
 async function start() {
   renderContract();
+  renderRetired();
   renderKeys().catch(() => { $('#nKeys').textContent = 'Its access keys could not be read just now.'; });
   renderPreview();
   startCountdowns();

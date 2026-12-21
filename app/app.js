@@ -2,7 +2,7 @@ import {
   createPublicClient, createWalletClient, custom, http, parseUnits, formatUnits, getAddress, isAddress, keccak256, recoverTypedDataAddress, stringToBytes,
 } from './vendor/viem.js?v=9';
 import { CONFIG } from './config.js?v=8';
-import { badge, chainReady, emitStats, placeCard, removeCards, span } from './lib.js?v=1';
+import { PROGRAM_RETIRED, PROGRAM_RETIRED_TEXT, badge, chainReady, emitStats, placeCard, removeCards, span } from './lib.js?v=2';
 import { dataSuffixFor } from './attribution.js?v=1';
 
 // A page that signs approve, fund and claim never runs inside another site's frame: it says so, links to itself and
@@ -457,7 +457,7 @@ function renderPreview() {
   } else if (bh.classList.contains('bad') && bh.textContent === AMOUNT_MESSAGE) {
     bh.className = 'hint'; bh.textContent = '';
   }
-  btn.disabled = over || busy || escrowRetired === true;
+  btn.disabled = over || busy || escrowRetired === true || PROGRAM_RETIRED;
   const p = v.slug ? projectCache.get(v.slug) : undefined;
   const name = p?.name ?? (v.slug || 'the project');
   $('#pSentence').textContent = v.slug && isAddress(v.builder)
@@ -738,7 +738,7 @@ slugList.addEventListener('mousemove', (e) => { const li = e.target.closest('[ro
  */
 function setBusy(on) {
   busy = on;
-  form.inert = on || escrowRetired === true;
+  form.inert = on || escrowRetired === true || PROGRAM_RETIRED;
   document.querySelectorAll('[data-act], .fund-box input').forEach((el) => { el.disabled = on; });
   renderPreview();
 }
@@ -759,13 +759,17 @@ async function readRetired() {
   return r;
 }
 const RETIRED_MESSAGE = 'This escrow was retired by its guardian. Backers can take their $WIF back now.';
-/** A retired escrow: say so at the top, and take away Open (the cards drop Add and Release and offer Take back). */
+/**
+ * A retired escrow: say so at the top, and take away Open (the cards drop Add and Release and offer Take back). Since
+ * Proof of Ship was retired (PROGRAM_RETIRED) Open is off whatever the escrow answers; the escrow itself is not retired.
+ */
 function renderRetired() {
   const on = escrowRetired === true;
+  const closed = on || PROGRAM_RETIRED;
   $('#retiredBanner').hidden = !on;
-  $('#retiredNote').hidden = !on;
-  $('#openBtn').hidden = on;
-  form.inert = on || busy;
+  $('#retiredNote').hidden = !closed;
+  $('#openBtn').hidden = closed;
+  form.inert = closed || busy;
   renderPreview();
   renderBanner();
 }
@@ -787,6 +791,7 @@ form.addEventListener('submit', (e) => {
 });
 async function openBounty() {
   try {
+    if (PROGRAM_RETIRED) throw new Error(PROGRAM_RETIRED_TEXT);
     if (!CONFIG.escrow) throw new Error('The escrow is not deployed yet.');
     const v = readForm();
     const bad = (id, hintId, msg) => { const h = $(hintId); h.className = 'hint bad'; h.textContent = msg; focusAfter = id; $(id).scrollIntoView({ behavior: 'smooth', block: 'center' }); return new Error(msg); };
@@ -946,7 +951,7 @@ async function copyLink(btn) {
 /** HEY's signed count for one bounty, asked once per read of the list (the card and the builder banner share it). */
 function attFor({ id, b, slug }) {
   const until = Math.min(now() - 120, Number(b.deadline));
-  if (escrowRetired || !bountySlugOk(slug, b.project) || b.paid || until < Number(b.start)) return Promise.resolve(null);
+  if (PROGRAM_RETIRED || escrowRetired || !bountySlugOk(slug, b.project) || b.paid || until < Number(b.start)) return Promise.resolve(null);
   const cache = listing?.atts;
   if (cache?.has(id)) return cache.get(id);
   const p = heyAttestation(slug, b.builder, Number(b.start), until).catch(() => null);
@@ -987,7 +992,7 @@ let bannerSeq = 0;
 async function renderBanner() {
   const el = $('#builderBanner');
   const seq = ++bannerSeq;
-  const mineRows = account && listing && !escrowRetired
+  const mineRows = account && listing && !escrowRetired && !PROGRAM_RETIRED
     ? listing.rows.filter(({ b, slug }) => !b.paid && b.total > 0n && now() <= Number(b.deadline) + GRACE && sameHash(b.builder, account) && bountySlugOk(slug, b.project))
     : [];
   if (!mineRows.length) { el.hidden = true; el.innerHTML = ''; return; }
@@ -1078,6 +1083,9 @@ function renderBounty({ id, b, slug }, hey) {
   if (!b.paid && retired) {
     blocked = true;
     note = mine > 0n ? RETIRED_MESSAGE : 'This escrow was retired by its guardian: this bounty can no longer be released or added to, and its backers can take their $WIF back now.';
+  } else if (!b.paid && PROGRAM_RETIRED) {
+    blocked = true;
+    note = `Proof of Ship was retired on 21 December 2026: HEY no longer signs ship counts, so this bounty can no longer be released or added to. Backers can take their $WIF back from ${day(graceEnd)}.`;
   } else if (!b.paid && !slugOk) {
     blocked = true;
     note = `This bounty cannot be released: the slug it was opened with is not a HEY slug. Backers can refund after ${day(graceEnd)}.`;
@@ -1102,6 +1110,7 @@ function renderBounty({ id, b, slug }, hey) {
   const met = have !== null && have >= need;
   const state = b.paid ? ['ok', 'Paid out']
     : retired ? ['off', 'Escrow retired · backers can take back']
+    : PROGRAM_RETIRED ? ['off', now() > graceEnd ? 'Retired · backers can take back' : 'Retired · refunds after the deadline']
     : !slugOk ? ['off', 'Cannot be released · not a HEY slug']
     : att?.status === 403 ? ['off', 'Payout address not tied']
     : att?.status === 404 ? ['off', 'Not on HEY · cannot release now']
@@ -1220,6 +1229,8 @@ function tellText({ id, b, name, handle, have }) {
 }
 
 async function act(kind, id) {
+  // Only Take back is left: it needs no signature from HEY, and it is the one way $WIF can leave an unpaid bounty.
+  if (PROGRAM_RETIRED && kind !== 'refund') throw new Error(PROGRAM_RETIRED_TEXT);
   await needWallet();
   if (kind === 'fund') {
     const box = document.querySelector(`[data-fund-box="${id}"]`);
@@ -1284,6 +1295,6 @@ $('#acctCopy').addEventListener('click', async () => { try { await navigator.cli
 $('#acctDisconnect').addEventListener('click', () => disconnect().catch(fail));
 $('#switchNet')?.addEventListener('click', () => ensureChain(true).catch(fail));
 $('#walletsClose')?.addEventListener('click', () => $('#wallets').close());
-renderPreview();
+renderRetired();
 renderContract();
 restoreWallet().catch(() => undefined).finally(() => { if (!account) load().catch(fail); });

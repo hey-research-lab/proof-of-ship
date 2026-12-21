@@ -11,26 +11,33 @@
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-C2FB03?style=flat-square&color=0B0E11&labelColor=1F242B"></a>
 </p>
 
+> **Retired on 21 December 2026.** HEY Research Lab no longer signs ship counts, so no new bounty can be paid. Proof of
+> Ship was retired together with Request Research, research bounties, Scout, bonds and the funding vote, and nothing
+> replaces it. On Robinhood Chain, both bounties ShipEscrow ever held were paid out and it holds no $WIF. The contract
+> was not retired on chain: it is immutable code that stays callable, so do not lock funds in it, since $WIF locked
+> there now could only come back by refund after the deadline. The NEAR escrow was retired on chain on 22 December 2026
+> and both its bounties were refunded. This repository and the app stay as a record.
+
 <p align="center">
-  <a href="https://hey-research-lab.github.io/proof-of-ship/"><b>Open the app</b></a> ·
-  <a href="https://hey-research-lab.github.io/proof-of-ship/?chain=near"><b>Open it on NEAR</b></a> ·
+  <a href="https://hey-research-lab.github.io/proof-of-ship/"><b>The app (read only)</b></a> ·
   <a href="https://hey-research-lab.github.io/proof-of-ship/demo.html"><b>Watch the demo</b></a> ·
   <a href="https://worldisflat.fun/build/projects/proof-of-ship"><b>Follow on World is Flat</b></a> ·
   <a href="https://heyresearch.xyz"><b>HEY Research Lab</b></a>
 </p>
 
-**Proof of Ship** is an escrow on Robinhood Chain that pays builders in $WIF for shipping, not for promising. Anyone
-locks $WIF behind a team, and it is released only when [HEY Research Lab](https://heyresearch.xyz) counts real ships
-for that team, each with its public source; if the target is not met by the deadline, every backer takes their $WIF back.
+**Proof of Ship** was an escrow on Robinhood Chain that paid builders in $WIF for shipping, not for promising. Anyone
+could lock $WIF behind a team, and it was released only when [HEY Research Lab](https://heyresearch.xyz) counted real
+ships for that team, each with its public source; if the target was not met by the deadline, every backer took their
+$WIF back.
 
-The same page also runs **Proof of Ship on NEAR**: USDC bounties in the escrow
+The same page also ran **Proof of Ship on NEAR**: USDC bounties in the escrow
 [`escrow.heyresearch.near`](https://nearblocks.io/address/escrow.heyresearch.near)
 ([source](https://github.com/hey-research-lab/proof-of-ship-near)), released on the same signed count. See
 [On NEAR](#on-near-usdc).
 
-**One page, both chains.** HEY signs one count per claim; each escrow checks it under its own EIP-712 domain
+**One page, both chains.** HEY signed one count per claim; each escrow checks it under its own EIP-712 domain
 (Robinhood Chain: chain id 4663 with ShipEscrow as `verifyingContract`; NEAR: chain id 397 with
-`salt = keccak256("escrow.heyresearch.near")`), so one attestation is paid by one escrow only. The page shows:
+`salt = keccak256("escrow.heyresearch.near")`), so one attestation is paid by one escrow only. Since the retirement the page only reads; it shows:
 
 | Part | What it reads |
 | :-- | :-- |
@@ -38,8 +45,8 @@ The same page also runs **Proof of Ship on NEAR**: USDC bounties in the escrow
 | The figures | bounties, open now, locked now, paid to builders, builders paid and burned, per chain and for both, from the two contracts. WIF and USDC stay in their own units, side by side, never added up |
 | Bounties | one list of both chains' funded bounties, a chain badge, a countdown and the counted ships with their sources on every card; filter All, Robinhood Chain or NEAR; ordered by date only (newest, or ending soonest), never by amount |
 | Activity | opened, funded, released and refunded on both chains, newest first, each linked to its transaction: ShipEscrow's events over public RPC (`eth_getLogs` from its deploy block), the NEAR escrow's NEP-297 events from FastNear's public transactions API (`tx.main.fastnear.com`). When that API cannot be read, NEAR bounties show when they opened, from the escrow's own state, linked to the escrow on nearblocks: no hash is made up |
-| `?project=<slug>` | every bounty for one project on both chains, HEY's counted ships for it over the last 30 days, **Back this builder** (the chosen chain's form, prefilled), a link to copy and a badge snippet (`<a>` and an image, no frame, no script) |
-| Verify a receipt | paste HEY's attestation JSON: the page rebuilds the EIP-712 digest and recovers the signer with viem in your browser, says whether it is HEY's attester (`0x2b30…5760`) and which escrow and chain the domain binds to, and asks the escrow itself (ShipEscrow's `digest()`, the NEAR escrow's `recover_signer`). **Try an example** fetches a live attestation, no wallet needed |
+| `?project=<slug>` | every bounty for one project on both chains, HEY's counted ships for it over the last 30 days and a link to copy. **Back this builder** and the badge snippet were taken away at the retirement |
+| Verify a receipt | paste HEY's attestation JSON: the page rebuilds the EIP-712 digest and recovers the signer with viem in your browser, says whether it is HEY's attester (`0x2b30…5760`) and which escrow and chain the domain binds to, and asks the escrow itself (ShipEscrow's `digest()`, the NEAR escrow's `recover_signer`). It checks attestations HEY signed before 21 December 2026; **Try an example**, which fetched a live one, was taken away, since HEY signs none now |
 
 Light and dark follow the system, or the reader's choice from the header (remembered in this browser).
 
@@ -59,13 +66,13 @@ Light and dark follow the system, or the reader's choice from the header (rememb
 | [#0](https://hey-research-lab.github.io/proof-of-ship/#bounty-0) | [predict-fwa](https://heyresearch.xyz/project/predict-fwa) | 5,000 WIF | 3 ships | 6 Nov 2026, 18:25 UTC | **Paid** at 3 ships: 4,900 WIF to the builder, 100 burned · [`0xd196…ab57`](https://robinhoodchain.blockscout.com/tx/0xd19654c02474c71beb664e8b35aefc0e57eefaa8330707037245b3e95285ab57) | [`0x3e48…5603`](https://robinhoodchain.blockscout.com/tx/0x3e48e2d8ff9cb942bb580a8434f2ab4c4bc89e48e103f4c9dbb49e8ff6535603) |
 <!-- bounties:end -->
 
-## Try it
+## The app
 
 | | |
 | :-- | :-- |
-| **The app** | [hey-research-lab.github.io/proof-of-ship](https://hey-research-lab.github.io/proof-of-ship/): open a bounty, add $WIF to one, release it or take a refund. Bounties and stats are read straight from the chain, so looking needs no wallet. |
-| **The demo** | [a short video of the whole flow](https://hey-research-lab.github.io/proof-of-ship/demo.html), from opening a bounty to the release. |
-| **Follow the build** | [Proof of Ship on World is Flat](https://worldisflat.fun/build/projects/proof-of-ship): every update, and a vote when voting opens. Built for the [World is Flat hackathon](https://worldisflat.fun/build). |
+| **The app** | [hey-research-lab.github.io/proof-of-ship](https://hey-research-lab.github.io/proof-of-ship/), read only since 21 December 2026: the bounties, the figures and the activity, read straight from the chain, so looking needs no wallet. Opening, adding to and releasing a bounty are off. **Take back** stays for a Robinhood Chain backer after a deadline, since a refund needs no signature from HEY. |
+| **The demo** | [a short video of the whole flow](https://hey-research-lab.github.io/proof-of-ship/demo.html), from opening a bounty to the release, kept as a record. |
+| **The build** | [Proof of Ship on World is Flat](https://worldisflat.fun/build/projects/proof-of-ship): every update. Built for the [World is Flat hackathon](https://worldisflat.fun/build). |
 
 <p align="center">
   <picture>
@@ -76,9 +83,10 @@ Light and dark follow the system, or the reader's choice from the header (rememb
 
 ## On NEAR (USDC)
 
-Built for the NEAR HACKATHON. Press **NEAR** at the top of the page, or open
+Built for the NEAR HACKATHON. The NEAR escrow was retired on chain by its guardian on 22 December 2026, and both its
+bounties were refunded to the funder; it now refuses new bounties, funding and claims. The table below is the flow as
+it ran, kept as a record: the page no longer opens, funds or claims a NEAR bounty. The NEAR view is still at
 [hey-research-lab.github.io/proof-of-ship/?chain=near](https://hey-research-lab.github.io/proof-of-ship/?chain=near).
-Robinhood Chain stays the default and works exactly as before.
 
 | Do | See |
 | :-- | :-- |
@@ -102,44 +110,41 @@ payout, the USDC sits in `intents.near` under that same `0x…` account, for the
 
 | | NEAR mainnet |
 | :-- | :-- |
-| **Escrow** | [`escrow.heyresearch.near`](https://nearblocks.io/address/escrow.heyresearch.near) · [source](https://github.com/hey-research-lab/proof-of-ship-near). It has held no access keys since the operator deleted its full-access key on 10 November 2026 ([the transaction](https://nearblocks.io/txns/7vLPeq3DpnZT3tstqtuo4GoD5W48R25QwPKgX8sdaCsT)), so nobody can redeploy its code; the page reads the account's keys live and says how many |
+| **Escrow** | [`escrow.heyresearch.near`](https://nearblocks.io/address/escrow.heyresearch.near) · [source](https://github.com/hey-research-lab/proof-of-ship-near). It has held no access keys since the operator deleted its full-access key on 10 November 2026 ([the transaction](https://nearblocks.io/txns/7vLPeq3DpnZT3tstqtuo4GoD5W48R25QwPKgX8sdaCsT)), so nobody can redeploy its code; the page reads the account's keys live and says how many. Retired by its guardian on 22 December 2026 |
 | **Token** | USDC on NEAR, [`17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1`](https://nearblocks.io/address/17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1) (6 decimals) |
 | **Attester** (HEY Research Lab) | `0x2b309b352Ff49d04912Ca34984B27a5481325760`, the same key as on Robinhood Chain, under a NEAR-only domain |
 | **Guardian** (can only retire) | [`heyresearch.near`](https://nearblocks.io/address/heyresearch.near) |
-| **HEY routes** | [`/api/v1/proof-of-ship/tie?slug=`](https://heyresearch.xyz/api/v1/proof-of-ship/tie?slug=predict-fwa) and `/api/v1/proof-of-ship/attestation?slug=&builder=&since=&until=&escrow=near:escrow.heyresearch.near` |
+| **HEY routes** | [`/api/v1/proof-of-ship/tie?slug=`](https://heyresearch.xyz/api/v1/proof-of-ship/tie?slug=predict-fwa), and `/api/v1/proof-of-ship/attestation?slug=&builder=&since=&until=&escrow=near:escrow.heyresearch.near`, which answers HTTP 410 since 21 December 2026 |
 
-No burn on NEAR: a USDC bounty pays the builder in full. The testnet escrow trusts a public test key, so HEY never
+No burn on NEAR: a USDC bounty paid the builder in full. The testnet escrow trusts a public test key, so HEY never
 signs for it and the page does not show it. The NEAR wallet code (NEAR Wallet Selector 10.1.4 with Meteor and
 MyNearWallet) is bundled into `app/vendor/near.js` from a pinned lockfile and loads only when a reader connects.
 
-## Why you can trust it
+## What the contract guarantees
 
 | | |
 | :-- | :-- |
 | **No owner and no admin key** | No one can upgrade the contract or send its $WIF anywhere else. It leaves the escrow only as a release to the payout wallet the bounty named, minus its burn share, or as each backer's own refund. |
 | **A guardian that can only stop** | A separate cold key can retire the escrow if HEY's signing key were ever lost. Claims stop and every backer can refund at once. It cannot send a single token anywhere else. |
-| **HEY signs a count, not a verdict** | The signature says how many ships HEY counted for the project in the bounty's window. It does not say the project is good, safe or worth funding. |
-| **One ship of each kind a day** | For a bounty, HEY counts at most one release, one contract deployment or upgrade, one code week and one other entry per day, and only ships it first recorded inside the window. |
-| **Paid only to a wallet HEY ties to the project** | Either the deployer of the project's token, once HEY reads that token as the project's own, or a wallet that signed the project's claim on HEY for that token. HEY never signs for any other address. |
+| **HEY signed a count, not a verdict** | The signature said how many ships HEY counted for the project in the bounty's window. It did not say the project was good or worth funding. |
+| **One ship of each kind a day** | For a bounty, HEY counted at most one release, one contract deployment or upgrade, one code week and one other entry per day, and only ships it first recorded inside the window. |
+| **Paid only to a wallet HEY ties to the project** | Either the deployer of the project's token, once HEY reads that token as the project's own, or a wallet that signed the project's claim on HEY for that token. HEY never signed for any other address. |
 | **Source verified** | [Sourcify exact match](https://repo.sourcify.dev/4663/0x3Da17a89F1d29aB96419269514C798a8dd6125f2): the code in `src/` is the code that holds the $WIF. 43 contract tests, with fuzz tests at 2,000 runs, including the whole flow against the real $WIF on a fork (run when `FORK_RPC` is set). |
 
 ## For builders
 
-There is nothing to apply for. Keep shipping on Robinhood Chain; when someone backs you, HEY counts what you ship
-the same way it does on every project page.
-
-Check whether HEY can pay you, before anyone opens a bounty:
+Proof of Ship is retired: no new bounty will back you, and HEY signs no ship count. HEY still counts what you ship on
+your project page, and its two read routes still answer (ERC-8004 cites them):
 
 ```
 GET https://heyresearch.xyz/api/v1/proof-of-ship/tie?slug=<your-slug>
+GET https://heyresearch.xyz/api/v1/proof-of-ship/ships?slug=<your-slug>&since=<unix>&until=<unix>
 ```
 
-It answers `payable` and the addresses HEY ties to your project (`token_deployer` or `wallet_claim`). If it ties none,
-claim your page on [heyresearch.xyz](https://heyresearch.xyz) with a wallet signature for your token, or pay out to the
-wallet that deployed your token. In the app, connect your payout wallet and a banner shows what is waiting for you:
-the amount, HEY's signed count against the target, and the deadline.
+`tie` answers `payable` and the addresses HEY ties to your project (`token_deployer` or `wallet_claim`); `ships`
+answers HEY's unsigned count for a closed window, by the rule a bounty paid on.
 
-## How it works
+## How it worked
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg">
@@ -148,10 +153,10 @@ the amount, HEY's signed count against the target, and the deadline.
 
 | Step | What happens |
 | :-- | :-- |
-| **1. Back** | Anyone opens a bounty for a project with a page on HEY (`heyresearch.xyz/project/<slug>`): the builder's payout wallet, how many ships, a deadline, a burn share of 0 to 10%, and the $WIF to lock. Anyone can add more. |
-| **2. Ship** | The builder ships. HEY counts by the rule it uses on every page: corroborated building evidence. A repository's releases of one day count once, a deploy script's contracts count once, and docs-only weeks, dependency bumps, CI-only commits and automation never count. A code week counts only once it has ended inside the window. |
-| **3. HEY counts** | At the target, anyone asks HEY for a signed count. HEY signs it as EIP-712 typed data for that payout wallet and that window, with the hash of the exact ship ids it rests on. |
-| **4. Release, or refund** | Anyone submits the count; the escrow pays the builder and burns the share the backer chose. Target not met by the deadline, plus a 3-day grace for ships made before it? Every backer takes back exactly what they put in. |
+| **1. Back** | Anyone opened a bounty for a project with a page on HEY (`heyresearch.xyz/project/<slug>`): the builder's payout wallet, how many ships, a deadline, a burn share of 0 to 10%, and the $WIF to lock. Anyone could add more. |
+| **2. Ship** | The builder shipped. HEY counted by the rule it uses on every page: corroborated building evidence. A repository's releases of one day counted once, a deploy script's contracts counted once, and docs-only weeks, dependency bumps, CI-only commits and automation never counted. A code week counted only once it had ended inside the window. |
+| **3. HEY counts** | At the target, anyone asked HEY for a signed count. HEY signed it as EIP-712 typed data for that payout wallet and that window, with the hash of the exact ship ids it rested on. HEY has signed none since 21 December 2026. |
+| **4. Release, or refund** | Anyone submitted the count; the escrow paid the builder and burned the share the backer chose. Target not met by the deadline, plus a 3-day grace for ships made before it? Every backer takes back exactly what they put in, and that refund path still works without HEY. |
 
 <details>
 <summary><b>Contracts and addresses</b></summary>
@@ -163,6 +168,7 @@ the amount, HEY's signed count against the target, and the deadline.
 | **Guardian** (can only retire) | [`0x2f7D93Eed05439bFf41e602f37A8792Af731b736`](https://robinhoodchain.blockscout.com/address/0x2f7d93eed05439bff41e602f37a8792af731b736) |
 | **$WIF** | [`0x5173b8eA6923c2d40267890D45C46a3480954773`](https://robinhoodchain.blockscout.com/token/0x5173b8ea6923c2d40267890d45c46a3480954773) |
 | **Deployed** | [`0xef19…d071`](https://robinhoodchain.blockscout.com/tx/0xef19bc5c4a756a66365f797a27c4223ab65c69c2d55ccb675d4dd1acd22ed071), block 96,136,035 |
+| **Status** | Both bounties were paid out and it holds 0 $WIF. Not retired on chain: the code is immutable and stays callable. HEY signs no count since 21 December 2026, so a new bounty could never be claimed and its $WIF would come back only by refund after the deadline. Do not lock funds in it. |
 | **Burn address** | `0x000000000000000000000000000000000000dEaD`, at release only. A refunded bounty burns nothing. |
 
 `src/ShipEscrow.sol` is one contract:
@@ -178,7 +184,7 @@ the amount, HEY's signed count against the target, and the deadline.
 </details>
 
 <details>
-<summary><b>The EIP-712 type HEY signs</b></summary>
+<summary><b>The EIP-712 type HEY signed</b></summary>
 
 Domain `"HEY Proof of Ship"`, version `1`, chain 4663, this contract as `verifyingContract`:
 
@@ -205,7 +211,7 @@ Robinhood Chain's and NEAR's public RPC, and FastNear's public transactions API 
 
 | Endpoint | For |
 | :-- | :-- |
-| `GET /api/v1/proof-of-ship/attestation?slug=&builder=&since=&until=&escrow=` | the signed count a release submits; also how the page checks a payout wallet as you type. `escrow=0x3Da1…25f2` on Robinhood Chain, `escrow=near:escrow.heyresearch.near` on NEAR |
+| `GET /api/v1/proof-of-ship/attestation?slug=&builder=&since=&until=&escrow=` | the signed count a release submitted; also how the page checked a payout wallet as you typed. `escrow=0x3Da1…25f2` on Robinhood Chain, `escrow=near:escrow.heyresearch.near` on NEAR. Answers HTTP 410 `FEATURE_RETIRED` since 21 December 2026, and the page no longer asks it |
 | `GET /api/v1/proof-of-ship/ships?slug=&since=&until=` | HEY's unsigned count for a closed window, by the payout rule: the NEAR form's target hint over the last 14 days |
 | `GET /api/v1/proof-of-ship/tie?slug=` | the addresses HEY ties to a project, to fill in or offer the payout wallet |
 | `GET /api/projects/<slug>` | the project card on a bounty, and its official X for a post that tells the builder |
@@ -216,7 +222,9 @@ Robinhood Chain's and NEAR's public RPC, and FastNear's public transactions API 
 </details>
 
 <details>
-<summary><b>What is in the app</b></summary>
+<summary><b>What was in the app</b></summary>
+
+As built. Since 21 December 2026 the page no longer opens, funds or releases a bounty, and the forms below are not shown.
 
 <table>
   <tr>
@@ -287,8 +295,8 @@ forge verify-contract <escrow> src/ShipEscrow.sol:ShipEscrow --chain 8453 --veri
 
 The guardian may be the same key as on Robinhood Chain only if it is a plain key you hold (a Safe exists only on the
 chain it was deployed on). The EIP-712 domain carries the chain id and the escrow's address, so a signature for the
-Robinhood Chain escrow never pays on Base, nor the reverse (`test/BaseVector.t.sol`). The app reads and sends on Robinhood Chain
-today; once it sends on Base, every transaction there ends with HEY's Base builder code, `bc_h55p2n9l`, as an ERC-8021
+Robinhood Chain escrow never pays on Base, nor the reverse (`test/BaseVector.t.sol`). The app read and sent on Robinhood Chain
+only; had it sent on Base, every transaction there would have ended with HEY's Base builder code, `bc_h55p2n9l`, as an ERC-8021
 suffix ([`app/attribution.js`](app/attribution.js)). On Robinhood Chain the calldata is the call alone.
 
 The stats card and the bounties table are redrawn once a day by [`.github/workflows/stats.yml`](.github/workflows/stats.yml)
@@ -302,7 +310,7 @@ from the escrow's own events on Robinhood Chain. A read that fails, or that disa
 
 Before mainnet, an independent adversarial review found that the payout wallet was not signed, so an impostor bounty
 could have been paid by a real project's ships. Now HEY signs it and the escrow checks it. After launch, HEY's full
-audit found two ways to game the count: work pushed after the deadline and dated back, and many small entries in one
+review found two ways to game the count: work pushed after the deadline and dated back, and many small entries in one
 day. Both are closed: only ships first recorded inside the window count, and at most one of each kind a day.
 
 The tests cover impostor payees, replays across bounties, escrows and chains, malleable signatures and reentrant tokens
@@ -315,13 +323,18 @@ What the escrow trusts, and how to report a vulnerability privately: [SECURITY.m
 <details>
 <summary><b>Questions</b></summary>
 
-**Can I open a bounty for any project?** Any project with a page on HEY. The payout wallet must be one HEY ties to that
-project. If it is not, HEY never signs, and backers refund after the deadline. The app checks the wallet as you type.
+**Can I still open a bounty?** No. Proof of Ship was retired on 21 December 2026 and HEY signs no count, so a new
+bounty could never be released. ShipEscrow stays callable on chain, but $WIF locked in it now could only come back by
+refund after the deadline. Do not lock funds in it.
+
+**Could a bounty be opened for any project?** Any project with a page on HEY. The payout wallet had to be one HEY tied
+to that project. If it was not, HEY never signed, and backers refunded after the deadline. The app checked the wallet
+as you typed.
 
 **What if HEY disappears?** Every bounty refunds after its deadline plus 3 days, without HEY. If HEY's key were ever
 compromised, the guardian retires the escrow and refunds open at once.
 
-**A project was renamed on HEY.** Its old slug keeps working: HEY signs for the slug the bounty was opened with.
+**A project was renamed on HEY.** Its old slug kept working: HEY signed for the slug the bounty was opened with.
 
 </details>
 

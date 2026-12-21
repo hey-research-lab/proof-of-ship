@@ -6,12 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Proof of Ship</title>
-<meta name="description" content="Pay builders for shipping, on Robinhood Chain in WIF or on NEAR in USDC. HEY Research Lab signs the count of real ships once; the escrow on that chain checks the signature and pays.">
+<meta name="description" content="Proof of Ship, retired on 21 December 2026. It paid builders for shipping, on Robinhood Chain in WIF and on NEAR in USDC, on a count of real ships signed by HEY Research Lab. The bounties and their history stay readable here.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Proof of Ship by HEY Research Lab">
 <meta property="og:url" content="https://hey-research-lab.github.io/proof-of-ship/">
 <meta property="og:title" content="Proof of Ship">
-<meta property="og:description" content="Pay builders for shipping. On any chain: WIF on Robinhood Chain, USDC on NEAR. It pays out only when they ship.">
+<meta property="og:description" content="Retired on 21 December 2026. Proof of Ship paid builders for shipping, in WIF on Robinhood Chain and USDC on NEAR. The bounties and their history stay readable.">
 <meta property="og:image" content="https://hey-research-lab.github.io/proof-of-ship/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Proof of Ship by HEY Research Lab. Pay builders for shipping. On any chain: WIF on Robinhood Chain, USDC on NEAR.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Proof of Ship">
-<meta name="twitter:description" content="Pay builders for shipping. On any chain: WIF on Robinhood Chain, USDC on NEAR. It pays out only when they ship.">
+<meta name="twitter:description" content="Retired on 21 December 2026. Proof of Ship paid builders for shipping, in WIF on Robinhood Chain and USDC on NEAR. The bounties and their history stay readable.">
 <meta name="twitter:image" content="https://hey-research-lab.github.io/proof-of-ship/og.png">
 <meta name="twitter:image:alt" content="Proof of Ship by HEY Research Lab. Pay builders for shipping. On any chain: WIF on Robinhood Chain, USDC on NEAR.">
 <link rel="icon" href="./hey-mark.svg" type="image/svg+xml">
@@ -443,6 +443,8 @@ dialog#nConfirm::backdrop{background:rgba(0,0,0,.45)}
 .bounty .tags .cb{padding:5px 9px}
 
 /* banners stack */
+/* Proof of Ship is retired (21 December 2026): the forms that opened bounties are not shown. */
+#open-section .composer{display:none}
 .banners{display:grid;gap:12px;margin-top:20px}
 .banners:not(:has(> :not([hidden]))){display:none}
 
@@ -632,14 +634,18 @@ footer .by span{min-width:0}
     </div>
   </header>
 
+  <div class="banners" id="programBanner">
+    <div class="banner retired" role="note" aria-labelledby="programTitle"><h2 id="programTitle">Proof of Ship is retired</h2><p>Retired on 21 December 2026. HEY Research Lab no longer signs ship counts, so no new bounty can be paid. Opening, funding and releasing are off on this page.</p><p>Robinhood Chain: both bounties ShipEscrow ever held were paid out, and it holds no $WIF. The contract stays on chain and cannot be switched off, so do not lock $WIF in it: it could only come back by refund after the deadline. NEAR: the escrow was retired on chain on 22 December 2026, and both its bounties were refunded to the funder.</p></div>
+  </div>
+
   <section id="projectView" class="pv" hidden aria-labelledby="pvName"></section>
 
   <div class="hero" id="hero">
     <div>
-      <span class="eyebrow">Proof of Ship · Robinhood Chain and NEAR</span>
-      <h1>Pay builders for shipping. <em>On any chain.</em></h1>
-      <p class="lede">Lock WIF on Robinhood Chain or USDC on NEAR behind a team that builds. HEY Research Lab counts their real ships, each with its public source, and signs that count once. The escrow on that chain checks HEY’s signature itself and pays the builder. No ships by the deadline, and every backer takes their money back.</p>
-      <div class="ctas"><a class="btn go" href="#open-section">Back a builder</a><a class="btn" href="#bounties-section">See the bounties</a><a class="btn" href="#verify">Verify a receipt</a></div>
+      <span class="eyebrow">Proof of Ship · Robinhood Chain and NEAR · retired 21 December 2026</span>
+      <h1>Paid builders for shipping. <em>Now retired.</em></h1>
+      <p class="lede">Backers locked WIF on Robinhood Chain or USDC on NEAR behind a team that builds. HEY Research Lab counted their real ships, each with its public source, and signed that count once. The escrow on that chain checked HEY’s signature itself and paid the builder. No ships by the deadline, and every backer took their money back. The bounties, the activity and the receipt checker stay here as a record.</p>
+      <div class="ctas"><a class="btn go" href="#bounties-section">See the bounties</a><a class="btn" href="#feed">See the activity</a><a class="btn" href="#verify">Verify a receipt</a></div>
     </div>
     <figure class="flow" id="flow" aria-labelledby="flowCap">
       <span class="stamp">read live</span>
@@ -719,14 +725,14 @@ footer .by span{min-width:0}
   </section>
 
   <section id="open-section">
-    <div class="sh"><h2>Open a bounty</h2><p data-chain="robinhood">Two wallet prompts: approve, then open.</p><p data-chain="near" hidden>Two wallet prompts: open, then fund.</p></div>
+    <div class="sh"><h2>Opening a bounty</h2><p>Closed since 21 December 2026: HEY Research Lab no longer signs ship counts, so no new bounty can be paid.</p></div>
     <div class="chains" id="chainSwitch">
       <div class="seg" role="group" aria-label="Chain">
         <button type="button" data-pick="robinhood" aria-pressed="true">Robinhood Chain<small>WIF</small></button>
         <button type="button" data-pick="near" aria-pressed="false">NEAR<small>USDC</small></button>
       </div>
-      <p data-chain="robinhood">Bounties in $WIF, released by ShipEscrow on Robinhood Chain.</p>
-      <p data-chain="near" hidden>Bounties in USDC, released by escrow.heyresearch.near on NEAR mainnet.</p>
+      <p data-chain="robinhood">Bounties were in $WIF, released by ShipEscrow on Robinhood Chain.</p>
+      <p data-chain="near" hidden>Bounties were in USDC, released by escrow.heyresearch.near on NEAR mainnet.</p>
     </div>
     <div id="open" data-chain="robinhood">
     <div class="composer">
@@ -792,7 +798,7 @@ footer .by span{min-width:0}
           <div><dt>Refunds open</dt><dd id="pRefund">…</dd></div>
         </dl>
         <p class="sentence" id="pSentence">Enter a project and a payout address.</p>
-        <p class="retired-note" id="retiredNote" hidden>The escrow is retired: no new bounty can be opened.</p>
+        <p class="retired-note" id="retiredNote" hidden>Proof of Ship is retired: no new bounty can be opened.</p>
         <button class="go" type="submit" form="create" id="openBtn">Open bounty</button>
         <p class="fine">You can take your $WIF back if the target isn't met.</p>
       </aside>
@@ -867,7 +873,7 @@ footer .by span{min-width:0}
           <div><dt>Refunds open</dt><dd id="nRefund">…</dd></div>
         </dl>
         <p class="sentence" id="nSentence">Enter a project and a payout address.</p>
-        <p class="retired-note" id="nRetiredNote" hidden>The escrow is retired: no new bounty can be opened.</p>
+        <p class="retired-note" id="nRetiredNote" hidden>Proof of Ship is retired: no new bounty can be opened.</p>
         <button class="go" type="submit" form="nCreate" id="nOpenBtn">Open bounty</button>
         <div class="twostep" id="nFundStep" hidden><p id="nFundText"></p><button class="go" type="button" id="nFundBtn">Fund</button></div>
         <p class="fine">No burn on NEAR: the builder gets all of it. Take your USDC back if the target isn't met.</p>
@@ -878,15 +884,15 @@ footer .by span{min-width:0}
   </section>
 
   <section id="rh-how" data-chain="robinhood">
-    <div class="sh"><h2>How it works on Robinhood Chain</h2><p>ShipEscrow, with no owner and no admin key.</p></div>
+    <div class="sh"><h2>How it worked on Robinhood Chain</h2><p>ShipEscrow, with no owner and no admin key.</p></div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Back</h3><p>Open a bounty for any project on HEY and lock $WIF in it. Anyone can add more.</p></div>
-      <div class="step"><div class="n">2</div><h3>Ship</h3><p>The builder ships. HEY reads it from its sources and counts it by the rule it uses on every page.</p></div>
-      <div class="step"><div class="n">3</div><h3>Release</h3><p>At the target, HEY signs the count and the $WIF goes to the builder, a slice burned. Miss it, and backers take it back.</p></div>
+      <div class="step"><div class="n">1</div><h3>Back</h3><p>A backer opened a bounty for a project on HEY and locked $WIF in it. Anyone could add more.</p></div>
+      <div class="step"><div class="n">2</div><h3>Ship</h3><p>The builder shipped. HEY read it from its sources and counted it by the rule it uses on every page.</p></div>
+      <div class="step"><div class="n">3</div><h3>Release</h3><p>At the target, HEY signed the count and the $WIF went to the builder, a slice burned. Missed, and backers took it back.</p></div>
     </div>
   </section>
   <section id="near-how" data-chain="near" hidden>
-    <div class="sh"><h2>How it works on NEAR</h2><p>One contract, <span class="mono">escrow.heyresearch.near</span>, with no owner and no admin method.</p></div>
+    <div class="sh"><h2>How it worked on NEAR</h2><p>One contract, <span class="mono">escrow.heyresearch.near</span>, with no owner and no admin method.</p></div>
     <div class="how">
       <div class="step"><div class="n">1</div><h3>Open</h3><p><code>create(builder, slug, min_ships, deadline, payout)</code> with 0.01 NEAR for storage. The window starts now.</p></div>
       <div class="step"><div class="n">2</div><h3>Fund</h3><p><code>ft_transfer_call</code> on USDC to the escrow with <code>{"action":"fund","id":N}</code>. Anything else is refused and the USDC comes back.</p></div>
@@ -902,24 +908,18 @@ footer .by span{min-width:0}
   </section>
 
   <section id="near-try" data-chain="near" hidden>
-    <div class="sh"><h2>Try it: do X, see Y</h2><p>No wallet needed until step 5.</p></div>
+    <div class="sh"><h2>Read the NEAR escrow</h2><p>No wallet needed.</p></div>
     <ol class="try">
-      <li><span class="do"><b>Do:</b> press <b>NEAR</b> on the list’s filter, then on the chain switch above the form.</span><span class="see"><b>See:</b> the escrow’s own figures beside Robinhood Chain’s, read live from <span class="mono">escrow.heyresearch.near</span> over public NEAR RPC, its bounties with their state from <span class="mono">get_bounties</span>, and the NEAR form.</span></li>
-      <li><span class="do"><b>Do:</b> type <span class="mono">predict</span> in <b>Project on HEY</b> and pick predict FWA.</span><span class="see"><b>See:</b> the payout address fills in from HEY’s tie route, with the NEAR account it pays, <span class="mono">0x…</span> in lower case. When HEY’s signature for the NEAR escrow checks out, the hint turns green; if HEY is not signing for NEAR yet, the page says so and keeps Open off.</span></li>
-      <li><span class="do"><b>Do:</b> switch <b>Payout</b> to NEAR Intents.</span><span class="see"><b>See:</b> the preview says the USDC goes into NEAR Intents for the same <span class="mono">0x…</span> account.</span></li>
-      <li><span class="do"><b>Do:</b> ask the escrow and HEY directly, from a terminal.</span><span class="see"><b>See:</b> the fixed attester, USDC, chain id 397 and domain separator; then the addresses HEY would sign for.</span>
+      <li><span class="do"><b>Do:</b> press <b>NEAR</b> on the list’s filter.</span><span class="see"><b>See:</b> the escrow’s own figures beside Robinhood Chain’s, read live from <span class="mono">escrow.heyresearch.near</span> over public NEAR RPC, and its bounties with their state from <span class="mono">get_bounties</span>.</span></li>
+      <li><span class="do"><b>Do:</b> ask the escrow and HEY directly, from a terminal.</span><span class="see"><b>See:</b> the fixed attester, USDC, chain id 397 and <span class="mono">"retired": true</span>; then the addresses HEY ties to a project.</span>
 <pre class="cmd">curl -s https://free.rpc.fastnear.com -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"query","params":{"request_type":"call_function","finality":"final","account_id":"escrow.heyresearch.near","method_name":"get_config","args_base64":"e30="}}'
 curl -s 'https://heyresearch.xyz/api/v1/proof-of-ship/tie?slug=predict-fwa'</pre></li>
-      <li><span class="do"><b>Do:</b> press <b>Connect NEAR wallet</b>, choose Meteor, then <b>Open bounty</b>.</span><span class="see"><b>See:</b> a wallet prompt for <span class="mono">create</span> with 0.01 NEAR attached. Once it lands, the preview shows <b>Fund #N with … USDC</b>: press it and approve <span class="mono">ft_transfer_call</span> on USDC. The bounty appears under Bounties on NEAR with the USDC locked.</span></li>
-      <li><span class="do"><b>Do:</b> on a bounty whose target is met, press <b>Release to builder</b>.</span><span class="see"><b>See:</b> “HEY counts N ships” with each ship’s evidence link, and the escrow’s own <span class="mono">recover_signer</span> answering <span class="mono">is_attester: true</span>. Press <b>Submit the claim</b>: the USDC reaches the builder’s <span class="mono">0x…</span> account, and the card reads Paid out.</span></li>
-      <li><span class="do"><b>Do:</b> after the deadline plus 3 days, on a bounty that was not claimed, connect the wallet you funded with.</span><span class="see"><b>See:</b> <b>Take back</b> with exactly what you locked. One press calls <span class="mono">refund(id)</span>.</span></li>
     </ol>
     <div class="links">
       <a href="https://nearblocks.io/address/escrow.heyresearch.near" target="_blank" rel="noopener">The escrow on nearblocks ↗</a>
       <a href="https://github.com/hey-research-lab/proof-of-ship-near" target="_blank" rel="noopener">The NEAR contract’s source ↗</a>
       <a href="https://heyresearch.xyz/api/v1/proof-of-ship/tie?slug=predict-fwa" target="_blank" rel="noopener">HEY’s tie route ↗</a>
-      <a href="https://heyresearch.xyz/api/v1/proof-of-ship/attestation?slug=predict-fwa&amp;builder=0x420944b441715E34Dd672AE0Eb4526A7AD7d1EEF&amp;since=1793500000&amp;escrow=near:escrow.heyresearch.near" target="_blank" rel="noopener">HEY’s attestation route for NEAR ↗</a>
     </div>
   </section>
 
@@ -939,10 +939,10 @@ curl -s 'https://heyresearch.xyz/api/v1/proof-of-ship/tie?slug=predict-fwa'</pre
         <textarea id="rcpt" spellcheck="false" autocomplete="off" placeholder='{"attestation":{…},"signature":"0x…","domain":{…}}'></textarea>
         <div class="btns">
           <button class="go" type="button" id="rcptVerify">Verify</button>
-          <button type="button" id="rcptExample">Try an example</button>
-          <button type="button" id="rcptExampleNear">Try a NEAR one</button>
+          <button type="button" id="rcptExample" hidden>Try an example</button>
+          <button type="button" id="rcptExampleNear" hidden>Try a NEAR one</button>
         </div>
-        <p class="hint" id="rcptHint">The example asks HEY for a live attestation for a real project; HEY signs it, nothing is paid.</p>
+        <p class="hint" id="rcptHint">HEY has signed no attestation since 21 December 2026. Paste one it signed before then to check it.</p>
       </div>
       <div class="card" aria-live="polite">
         <p class="empty-state" id="rcptIdle">The page rebuilds the EIP-712 digest from the attestation and its domain, recovers the key that signed it, and says whether that is HEY’s attester and which escrow and chain the signature binds to. For NEAR, the escrow’s own <span class="mono">recover_signer</span> is asked too.</p>
@@ -978,6 +978,8 @@ curl -s 'https://heyresearch.xyz/api/v1/proof-of-ship/tie?slug=predict-fwa'</pre
   <section id="news">
     <div class="sh"><h2>What’s new</h2><p>The latest first.</p></div>
     <ul class="news">
+      <li><time datetime="2026-12-22">22 Dec</time><p><b>NEAR escrow retired on chain</b> by its guardian. Both its bounties were refunded to the funder.</p></li>
+      <li><time datetime="2026-12-21">21 Dec</time><p><b>Proof of Ship retired.</b> HEY Research Lab no longer signs ship counts, so no new bounty can be paid. Both Robinhood Chain bounties were paid out before; this page stays as a record.</p></li>
       <li><time datetime="2026-11-04">4 Nov</time><p><b>One page, both chains.</b> Every bounty on Robinhood Chain and NEAR in one list, the figures of both escrows side by side, an activity feed, a page per project and a receipt checker that runs in your browser.</p></li>
       <li><time datetime="2026-11-03">3 Nov</time><p><b>Live on NEAR:</b> escrow.heyresearch.near checks HEY’s signature on chain and pays builders in USDC. The first two bounties back Loom.</p></li>
       <li><time datetime="2026-11-02">2 Nov</time><p><b>Opening a bounty got easier.</b> Search any project by name, ticker or contract, and the payout address HEY will sign for fills in by itself. A project HEY can’t pay yet says why before you lock anything.</p></li>
@@ -1014,10 +1016,10 @@ curl -s 'https://heyresearch.xyz/api/v1/proof-of-ship/tie?slug=predict-fwa'</pre
 <dialog id="nearWallets" class="wallets" aria-labelledby="nearWalletsTitle">
   <div class="dlg-head"><h2 id="nearWalletsTitle">Connect a NEAR wallet</h2><button id="nearWalletsClose" aria-label="Close">✕</button></div>
   <div id="nearWalletList" class="wallet-list"></div>
-  <p class="fine">NEAR mainnet. The wallet asks you to approve each transaction: opening a bounty, funding it, claiming or taking back. Reading bounties needs no wallet.</p>
+  <p class="fine">NEAR mainnet. The wallet asks you to approve each transaction. Reading bounties needs no wallet.</p>
 </dialog>
-<script type="module" src="./app.js?v=16"></script>
-<script type="module" src="./near.js?v=5"></script>
-<script type="module" src="./hub.js?v=3"></script>
+<script type="module" src="./app.js?v=17"></script>
+<script type="module" src="./near.js?v=6"></script>
+<script type="module" src="./hub.js?v=4"></script>
 </body>
 </html>

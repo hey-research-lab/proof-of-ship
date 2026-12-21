@@ -1,7 +1,7 @@
 import { createPublicClient, decodeEventLog, domainSeparator, formatUnits, getAddress, hashTypedData, http, isAddress, keccak256, recoverAddress, stringToBytes } from './vendor/viem.js?v=9';
 import { CONFIG } from './config.js?v=8';
 import { NEAR } from './near-config.js?v=1';
-import { badge, setFilter, setOrder, statsOf } from './lib.js?v=1';
+import { PROGRAM_RETIRED, PROGRAM_RETIRED_TEXT, badge, setFilter, setOrder, statsOf } from './lib.js?v=2';
 
 /*
  * The overview both chains share: the live diagram, the figures of both escrows side by side, the one list's filter
@@ -421,6 +421,8 @@ async function runVerify() {
 }
 async function example(on) {
   const hint = $('#rcptHint');
+  // HEY signs nothing since 21 December 2026 (its attestation route answers 410): there is no live example to fetch.
+  if (PROGRAM_RETIRED) return;
   const slug = on === 'near' ? 'loom' : 'predict-fwa';
   hint.className = 'hint';
   hint.textContent = `Asking HEY for a live attestation for ${slug}…`;
@@ -466,13 +468,13 @@ async function projectView(slug) {
     <div class="pv-grid">
       <div class="box" id="pvShips"><h2>HEY’s counted ships, last ${RECENT_DAYS} days</h2><p class="muted">Reading HEY’s count…</p></div>
       <div class="pv-side">
-      <div class="box"><h2>Back this builder</h2><p>Open a bounty for ${esc(name)} on either chain: the form fills in the project, and the payout address HEY ties to it.</p>
-        <div class="back"><button class="go" type="button" data-back="robinhood">Back on Robinhood Chain · WIF</button><button class="go" type="button" data-back="near">Back on NEAR · USDC</button></div>
+      <div class="box">${PROGRAM_RETIRED ? `<h2>Proof of Ship is retired</h2><p>${esc(PROGRAM_RETIRED_TEXT)}</p>` : `<h2>Back this builder</h2><p>Open a bounty for ${esc(name)} on either chain: the form fills in the project, and the payout address HEY ties to it.</p>
+        <div class="back"><button class="go" type="button" data-back="robinhood">Back on Robinhood Chain · WIF</button><button class="go" type="button" data-back="near">Back on NEAR · USDC</button></div>`}
         <p>Every bounty for ${esc(name)} on both chains is listed below.</p>
         <a class="close" href="./">Show every project</a>
       </div>
       <div class="box"><h2>Share this page</h2><div class="row"><input class="copy" id="pvLink" readonly value="${esc(link)}" aria-label="Link to this project’s page"><button type="button" class="link-btn" data-copy="#pvLink">Copy</button></div></div>
-      <div class="box"><h2>Put a badge on your site</h2><p>A plain link with an image from this page, no frame and no script.</p><div class="row"><textarea id="pvEmbed" rows="3" readonly aria-label="Badge snippet">${esc(snippet)}</textarea><button type="button" class="link-btn" data-copy="#pvEmbed">Copy</button></div><a href="${esc(link)}"><img src="./badge.svg" alt="Back ${esc(name)} on Proof of Ship" width="236" height="32"></a></div>
+      ${PROGRAM_RETIRED ? '' : `<div class="box"><h2>Put a badge on your site</h2><p>A plain link with an image from this page, no frame and no script.</p><div class="row"><textarea id="pvEmbed" rows="3" readonly aria-label="Badge snippet">${esc(snippet)}</textarea><button type="button" class="link-btn" data-copy="#pvEmbed">Copy</button></div><a href="${esc(link)}"><img src="./badge.svg" alt="Back ${esc(name)} on Proof of Ship" width="236" height="32"></a></div>`}
       </div>
     </div>`;
   wireLogos(el);
@@ -504,6 +506,7 @@ async function projectView(slug) {
 }
 /** "Back this builder": the chosen chain's form, with the project written in as if picked (the form checks the rest). */
 function backThis(on, slug) {
+  if (PROGRAM_RETIRED) return;
   document.querySelector(`#chainSwitch [data-pick="${on}"]`)?.click();
   const input = $(on === 'near' ? '#nSlug' : '#slug');
   input.value = slug;

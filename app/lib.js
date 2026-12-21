@@ -4,6 +4,13 @@
  * the figures each chain reports. Nothing here reads a chain, signs or sends.
  */
 
+/*
+ * Proof of Ship was retired on 21 December 2026. HEY no longer signs ship counts (its attestation route answers 410), so
+ * no bounty can be opened, funded or released from this page on either chain. Reading stays, and so does Take back.
+ */
+export const PROGRAM_RETIRED = true;
+export const PROGRAM_RETIRED_TEXT = 'Proof of Ship was retired on 21 December 2026. HEY Research Lab no longer signs ship counts, so no bounty can be opened, funded or released here.';
+
 export const CHAINS = {
   robinhood: { name: 'Robinhood Chain', token: 'WIF' },
   near: { name: 'NEAR', token: 'USDC' },
@@ -98,7 +105,9 @@ function refresh() {
   if (shown || waiting) { empty.hidden = true; return; }
   const where = show === 'all' ? 'on either chain' : `on ${show === 'near' ? 'NEAR' : 'Robinhood Chain'}`;
   const notes = (show === 'all' ? ['robinhood', 'near'] : [show]).map((c) => ready[c]?.note).filter(Boolean);
-  empty.textContent = `${slug ? 'No funded bounty for this project' : 'No funded bounties'} ${where} yet.${notes.length ? ` ${notes.join(' ')}` : ' Open the first one below.'}`;
+  empty.textContent = PROGRAM_RETIRED
+    ? `${slug ? 'No bounty for this project' : 'No bounty'} to show ${where}. Proof of Ship is retired, so no new one can be opened.${notes.length ? ` ${notes.join(' ')}` : ''}`
+    : `${slug ? 'No funded bounty for this project' : 'No funded bounties'} ${where} yet.${notes.length ? ` ${notes.join(' ')}` : ' Open the first one below.'}`;
   empty.hidden = false;
 }
 if (typeof MutationObserver !== 'undefined') {
